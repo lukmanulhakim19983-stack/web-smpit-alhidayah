@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak Kami - SMPIT Al Hidayah Rancaseel</title>
+    
+    <meta name="description" content="Hubungi kami untuk informasi pendaftaran, alamat, atau pertanyaan lain. Temukan lokasi SMPIT Al Hidayah Rancaseel di peta.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* === RESET & VARIABEL GLOBAL === */
+        :root {
+            --primary-color: #28a745; /* Hijau Utama */
+            --secondary-color: #006400; /* Hijau Tua */
+            --light-bg: #f4f4f4;
+            --white-color: #ffffff;
+            --dark-color: #333;
+            --text-color: #555;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--white-color);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 5px;
+            background: var(--primary-color);
+            color: var(--white-color);
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+        
+        /* === 1. TOP BAR & NAVIGATION (Sama) === */
+        #top-bar {
+            background: var(--secondary-color);
+            color: var(--white-color);
+            padding: 8px 0;
+            font-size: 0.8rem;
+        }
+        #top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #main-nav {
+            background: var(--white-color);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        #main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #main-nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        #main-nav ul {
+            display: flex;
+            align-items: center;
+        }
+        #main-nav ul li {
+            margin-left: 20px;
+        }
+        #main-nav ul li a {
+            font-weight: bold;
+            color: var(--text-color);
+            padding-bottom: 5px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        #main-nav ul li a:hover, #main-nav ul li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        #main-nav .btn-ppdb {
+            margin-left: 20px;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* === PAGE HEADER (Khusus Halaman Internal) === */
+        .page-header {
+            height: 30vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1600x400.png?text=Kontak+Kami') no-repeat center center/cover;
+            color: var(--white-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            color: var(--white-color);
+        }
+
+        /* === KONTEN KONTAK === */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+        
+        .contact-info .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        .contact-info .icon {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-right: 20px;
+            width: 40px;
+        }
+        .contact-info h3 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .contact-form {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+        .contact-form h2 {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        .form-group textarea {
+            height: 120px;
+        }
+        
+        #map {
+            margin-top: 60px;
+        }
+        #map h2 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .map-container {
+            /* Placeholder untuk Google Maps Embed */
+            height: 400px;
+            background: var(--light-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #888;
+        }
+
+        /* === FOOTER (Sama) === */
+        #main-footer {
+            background: var(--secondary-color);
+            color: #ccc;
+            padding: 60px 0 30px;
+        }
+        #main-footer .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        /* Style footer lainnya sama... */
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            #main-footer .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Mobile Nav */
+            #main-nav .menu-toggle {
+                display: block;
+            }
+            #main-nav ul.main-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--white-color);
+            }
+            #main-nav ul.main-menu.active {
+                display: flex;
+            }
+            #main-nav ul li { margin: 0; width: 100%; }
+            #main-nav ul li a { display: block; padding: 1rem; }
+            #main-nav .btn-ppdb { width: 90%; margin: 1rem auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> (02xx) xxx xxxx</span>
+                <span style="margin-left: 15px;"><i class="fas fa-envelope"></i> info@smpitalhidayah.sch.id</span>
+            </div>
+            </div>
+    </div>
+
+    <nav id="main-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SMPIT Al Hidayah</a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <ul class="main-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="#akademik">Akademik</a></li>
+                <li><a href="#info">Berita & Info</a></li>
+                <li><a href="#galeri-page">Galeri</a></li>
+                <li><a href="kontak.html" class="active">Kontak</a></li>
+                <li><a href="#ppdb" class="btn btn-ppdb">PPDB Online</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <header class="page-header">
+            <h1>Kontak Kami</h1>
+        </header>
+
+        <section id="contact-page" class="section">
+            <div class="container">
+                <div class="contact-grid">
+                    
+                    <div class="contact-info">
+                        <h2>Hubungi Kami</h2>
+                        <p>Kami senang dapat terhubung dengan Anda. Silakan gunakan informasi di bawah ini untuk menghubungi kami, atau isi formulir di samping.</p>
+                        
+                        <div class="info-item">
+                            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h3>Alamat Sekolah</h3>
+                                <p>Jl. Rancaseel No. XX, [Nama Desa/Kec], [Kabupaten], [Provinsi, Kode Pos]</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <h3>Telepon</h3>
+                                <p>(02xx) xxx xxxx</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h3>Email</h3>
+                                <p>info@smpitalhidayah.sch.id</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-form">
+                        <h2>Kirim Pesan</h2>
+                        <form action="#" method="POST">
+                            <div class="form-group">
+                                <label for="name">Nama Lengkap</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subjek</label>
+                                <input type="text" id="subject" name="subject">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Pesan Anda</label>
+                                <textarea id="message" name="message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Kirim Pesan</button>
+                        </form>
+                    </div>
+
+                </div>
+
+                <div id="map">
+                    <h2>Temukan Lokasi Kami</h2>
+                    <div class="map-container">
+                        <p>Placeholder untuk Google Maps Embed</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="main-footer">
+        <div class="container">
+            </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SMPIT Al Hidayah Rancaseel. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.querySelector('.main-menu').classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>

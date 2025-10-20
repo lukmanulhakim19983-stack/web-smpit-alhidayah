@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran PPDB - SMPIT Al Hidayah Rancaseel</title>
+    
+    <meta name="description" content="Informasi lengkap dan formulir pendaftaran online Penerimaan Peserta Didik Baru (PPDB) SMPIT Al Hidayah Rancaseel.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* === RESET & VARIABEL GLOBAL === */
+        :root {
+            --primary-color: #28a745; /* Hijau Utama */
+            --secondary-color: #006400; /* Hijau Tua */
+            --light-bg: #f4f4f4;
+            --white-color: #ffffff;
+            --dark-color: #333;
+            --text-color: #555;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--white-color);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            background: var(--primary-color);
+            color: var(--white-color);
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+
+        .bg-light {
+            background: var(--light-bg);
+        }
+        
+        .section-heading {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* === 1. TOP BAR & NAVIGATION (Sama) === */
+        #top-bar {
+            background: var(--secondary-color);
+            color: var(--white-color);
+            padding: 8px 0;
+            font-size: 0.8rem;
+        }
+
+        #main-nav {
+            background: var(--white-color);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        #main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #main-nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        #main-nav ul {
+            display: flex;
+            align-items: center;
+        }
+        #main-nav ul li {
+            margin-left: 20px;
+        }
+        #main-nav ul li a {
+            font-weight: bold;
+            color: var(--text-color);
+            padding-bottom: 5px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        #main-nav ul li a:hover, #main-nav ul li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        #main-nav .btn-ppdb {
+            margin-left: 20px;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+            background: var(--primary-color);
+            color: var(--white-color);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* === PAGE HEADER (Khusus Halaman Internal) === */
+        .page-header {
+            height: 30vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1600x400.png?text=Pendaftaran+PPDB') no-repeat center center/cover;
+            color: var(--white-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            color: var(--white-color);
+        }
+        
+        /* === KONTEN PPDB === */
+        .ppdb-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* Kolom form lebih besar */
+            gap: 2.5rem;
+        }
+        
+        .ppdb-form-container {
+            background: var(--white-color);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Style Formulir */
+        .ppdb-form h3 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--light-bg);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="date"],
+        .form-group input[type="file"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            background: #fdfdfd;
+        }
+        .form-group textarea {
+            height: 100px;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1; /* Span full width in a grid */
+        }
+        
+        /* Sidebar PPDB */
+        .ppdb-sidebar .widget {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        .ppdb-sidebar .widget h3 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        /* Alur Pendaftaran */
+        .alur-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 20px;
+        }
+        .alur-list .icon {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        .alur-list h4 {
+            color: var(--dark-color);
+        }
+        
+        /* Persyaratan */
+        .syarat-list li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .syarat-list li::before {
+            content: '\f00c'; /* Font Awesome check icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        /* === FOOTER (Sama) === */
+        #main-footer {
+            background: var(--secondary-color);
+            color: #ccc;
+            padding: 60px 0 30px;
+        }
+        /* Style footer lainnya sama... */
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .ppdb-layout {
+                grid-template-columns: 1fr; /* Stack di tablet */
+            }
+            .ppdb-sidebar {
+                grid-row: 1; /* Pindahkan sidebar ke atas di tablet/mobile */
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: 1; /* Reset span */
+            }
+            
+            /* Mobile Nav */
+            #main-nav .menu-toggle {
+                display: block;
+            }
+            #main-nav ul.main-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--white-color);
+            }
+            #main-nav ul.main-menu.active {
+                display: flex;
+            }
+            #main-nav ul li { margin: 0; width: 100%; }
+            #main-nav ul li a { display: block; padding: 1rem; }
+            #main-nav .btn-ppdb { width: 90%; margin: 1rem auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> (02xx) xxx xxxx</span>
+                <span style="margin-left: 15px;"><i class="fas fa-envelope"></i> info@smpitalhidayah.sch.id</span>
+            </div>
+        </div>
+    </div>
+
+    <nav id="main-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SMPIT Al Hidayah</a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <ul class="main-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="#akademik">Akademik</a></li>
+                <li><a href="berita.html">Berita & Info</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="ppdb.html" class="btn btn-ppdb active">PPDB Online</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <header class="page-header">
+            <h1>Pendaftaran Peserta Didik Baru (PPDB)</h1>
+        </header>
+
+        <section id="ppdb-page" class="section bg-light">
+            <div class="container">
+                <div class="ppdb-layout">
+                    
+                    <div class="ppdb-form-container">
+                        <h2 class="section-heading">Formulir Pendaftaran Online</h2>
+                        <p style="text-align: center; margin-bottom: 2rem;">Silakan isi formulir di bawah ini dengan data yang benar dan lengkap. <br>Tanda (<span style="color: red;">*</span>) wajib diisi.</p>
+                        
+                        <form class="ppdb-form" action="#" method="POST">
+                            
+                            <h3>A. Data Calon Siswa</h3>
+                            <div class="form-group full-width">
+                                <label for="nama_lengkap">Nama Lengkap Sesuai Akta <span style="color: red;">*</span></label>
+                                <input type="text" id="nama_lengkap" name="nama_lengkap" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nisn">NISN <span style="color: red;">*</span></label>
+                                    <input type="text" id="nisn" name="nisn" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="jenis_kelamin">Jenis Kelamin <span style="color: red;">*</span></label>
+                                    <select id="jenis_kelamin" name="jenis_kelamin" required>
+                                        <option value="">-- Pilih --</option>
+                                        <option value="Laki-laki">Laki-laki</option>
+                                        <option value="Perempuan">Perempuan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tempat_lahir">Tempat Lahir <span style="color: red;">*</span></label>
+                                    <input type="text" id="tempat_lahir" name="tempat_lahir" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tanggal_lahir">Tanggal Lahir <span style="color: red;">*</span></label>
+                                    <input type="date" id="tanggal_lahir" name="tanggal_lahir" required>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="asal_sekolah">Asal Sekolah (SD/MI) <span style="color: red;">*</span></label>
+                                <input type="text" id="asal_sekolah" name="asal_sekolah" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="alamat_siswa">Alamat Lengkap Siswa <span style="color: red;">*</span></label>
+                                <textarea id="alamat_siswa" name="alamat_siswa" required></textarea>
+                            </div>
+
+                            <h3>B. Data Orang Tua / Wali</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nama_ayah">Nama Ayah <span style="color: red;">*</span></label>
+                                    <input type="text" id="nama_ayah" name="nama_ayah" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pekerjaan_ayah">Pekerjaan Ayah</label>
+                                    <input type="text" id="pekerjaan_ayah" name="pekerjaan_ayah">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nama_ibu">Nama Ibu <span style="color: red;">*</span></label>
+                                    <input type="text" id="nama_ibu" name="nama_ibu" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pekerjaan_ibu">Pekerjaan Ibu</label>
+                                    <input type="text" id="pekerjaan_ibu" name="pekerjaan_ibu">
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="no_hp_ortu">No. HP Orang Tua (WhatsApp) <span style="color: red;">*</span></label>
+                                <input type="tel" id="no_hp_ortu" name="no_hp_ortu" placeholder="Contoh: 0812xxxxxx" required>
+                            </div>
+                            
+                            <h3>C. Upload Berkas</h3>
+                            <p style="margin-bottom: 1.5rem; font-size: 0.9em;">(Upload file .pdf atau .jpg, maks. 2MB)</p>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="file_akta">Akta Kelahiran</label>
+                                    <input type="file" id="file_akta" name="file_akta">
+                                </div>
+                                <div class="form-group">
+                                    <label for="file_kk">Kartu Keluarga (KK)</label>
+                                    <input type="file" id="file_kk" name="file_kk">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group full-width" style="margin-top: 1rem;">
+                                <button type="submit" class="btn" style="width: 100%; font-size: 1.2rem;">
+                                    <i class="fas fa-paper-plane"></i> Daftar Sekarang
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <aside class="ppdb-sidebar">
+                        
+                        <div class="widget">
+                            <h3>Alur Pendaftaran</h3>
+                            <ul class="alur-list">
+                                <li>
+                                    <div class="icon"><i class="fas fa-file-alt"></i></div>
+                                    <h4>1. Mengisi Formulir</h4>
+                                    <p>Calon siswa mengisi formulir pendaftaran online di halaman ini.</p>
+                                </li>
+                                <li>
+                                    <div class="icon"><i class="fas fa-money-bill-wave"></i></div>
+                                    <h4>2. Pembayaran</h4>
+                                    <p>Melakukan pembayaran biaya pendaftaran melalui transfer bank.</p>
+                                </li>
+                                <li>
+                                    <div class="icon"><i class="fas fa-check-circle"></i></div>
+                                    <h4>3. Konfirmasi</h4>
+                                    <p>Melakukan konfirmasi pembayaran kepada panitia PPDB.</p>
+                                </li>
+                                <li>
+                                    <div class="icon"><i class="fas fa-user-check"></i></div>
+                                    <h4>4. Seleksi & Tes</h4>
+                                    <p>Mengikuti tes seleksi (akademik & baca Qur'an) sesuai jadwal.</p>
+                                </li>
+                                <li>
+                                    <div class="icon"><i class="fas fa-bullhorn"></i></div>
+                                    <h4>5. Pengumuman</h4>
+                                    <p>Melihat hasil kelulusan di website atau papan pengumuman.</p>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="widget">
+                            <h3>Persyaratan Berkas</h3>
+                            <ul class="syarat-list">
+                                <li>Fotokopi Akta Kelahiran (2 lembar)</li>
+                                <li>Fotokopi Kartu Keluarga (2 lembar)</li>
+                                <li>Pas Foto 3x4 (4 lembar)</li>
+                                <li>Fotokopi Ijazah SD/MI (menyusul)</li>
+                                <li>Fotokopi NISN</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="widget">
+                            <h3>Narahubung PPDB</h3>
+                            <p>Jika mengalami kendala atau ada pertanyaan, silakan hubungi panitia:</p>
+                            <br>
+                            <p><strong><i class="fab fa-whatsapp"></i> Ustadz Fulan:</strong> 0812-xxxx-xxxx</p>
+                            <p><strong><i class="fab fa-whatsapp"></i> Ustadzah Fulanah:</strong> 0857-xxxx-xxxx</p>
+                        </div>
+
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="main-footer">
+        <div class="container">
+            </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SMPIT Al Hidayah Rancaseel. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.querySelector('.main-menu').classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>

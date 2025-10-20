@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri - SMPIT Al Hidayah Rancaseel</title>
+    
+    <meta name="description" content="Koleksi foto dan video kegiatan, fasilitas, dan ekstrakurikuler di SMPIT Al Hidayah Rancaseel.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* === RESET & VARIABEL GLOBAL === */
+        :root {
+            --primary-color: #28a745; /* Hijau Utama */
+            --secondary-color: #006400; /* Hijau Tua */
+            --light-bg: #f4f4f4;
+            --white-color: #ffffff;
+            --dark-color: #333;
+            --text-color: #555;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--white-color);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+        
+        /* === 1. TOP BAR & NAVIGATION (Sama) === */
+        #top-bar {
+            background: var(--secondary-color);
+            color: var(--white-color);
+            padding: 8px 0;
+            font-size: 0.8rem;
+        }
+
+        #main-nav {
+            background: var(--white-color);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        #main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #main-nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        #main-nav ul {
+            display: flex;
+            align-items: center;
+        }
+        #main-nav ul li {
+            margin-left: 20px;
+        }
+        #main-nav ul li a {
+            font-weight: bold;
+            color: var(--text-color);
+            padding-bottom: 5px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        #main-nav ul li a:hover, #main-nav ul li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        #main-nav .btn-ppdb {
+            margin-left: 20px;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* === PAGE HEADER (Khusus Halaman Internal) === */
+        .page-header {
+            height: 30vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1600x400.png?text=Galeri+Sekolah') no-repeat center center/cover;
+            color: var(--white-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            color: var(--white-color);
+        }
+        
+        /* === STYLE GALERI === */
+        .gallery-filter {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .gallery-filter button {
+            background: var(--light-bg);
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .gallery-filter button:hover,
+        .gallery-filter button.active {
+            background: var(--primary-color);
+            color: var(--white-color);
+        }
+        
+        .section-heading {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: var(--white-color);
+            padding: 1rem;
+            padding-top: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        .gallery-item .overlay h4 {
+            color: var(--white-color);
+            font-size: 1.1rem;
+        }
+
+        /* Style Video */
+        .video-item {
+            position: relative;
+        }
+        .video-item .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+        .video-item:hover .play-icon {
+            color: var(--white-color);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+
+        /* === FOOTER (Sama) === */
+        #main-footer {
+            background: var(--secondary-color);
+            color: #ccc;
+            padding: 60px 0 30px;
+        }
+        /* Style footer lainnya sama... */
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Mobile Nav */
+            #main-nav .menu-toggle {
+                display: block;
+            }
+            #main-nav ul.main-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--white-color);
+            }
+            #main-nav ul.main-menu.active {
+                display: flex;
+            }
+            #main-nav ul li { margin: 0; width: 100%; }
+            #main-nav ul li a { display: block; padding: 1rem; }
+            #main-nav .btn-ppdb { width: 90%; margin: 1rem auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> (02xx) xxx xxxx</span>
+                <span style="margin-left: 15px;"><i class="fas fa-envelope"></i> info@smpitalhidayah.sch.id</span>
+            </div>
+        </div>
+    </div>
+
+    <nav id="main-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SMPIT Al Hidayah</a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <ul class="main-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="akademik.html">Akademik</a></li>
+                <li><a href="berita.html">Berita & Info</a></li>
+                <li><a href="galeri.html" class="active">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="ppdb.html" class="btn btn-ppdb">PPDB Online</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <header class="page-header">
+            <h1>Galeri Kegiatan</h1>
+        </header>
+
+        <section id="gallery-page" class="section">
+            <div class="container">
+                
+                <div class="gallery-filter">
+                    <button class="active">Semua</button>
+                    <button>Kegiatan Belajar</button>
+                    <button>Ekstrakurikuler</button>
+                    <button>Fasilitas</button>
+                </div>
+
+                <h2 class="section-heading">Galeri Foto</h2>
+                <div class="gallery-grid">
+                    <a href="https://via.placeholder.com/800x600.png?text=Kegiatan+Lab" class="gallery-item" data-fancybox="gallery" data-caption="Kegiatan di Laboratorium IPA">
+                        <img src="https://via.placeholder.com/400x300.png?text=Kegiatan+Lab" alt="Kegiatan Lab">
+                        <div class="overlay"><h4>Kegiatan Laboratorium IPA</h4></div>
+                    </a>
+                    <a href="https://via.placeholder.com/800x600.png?text=Pramuka" class="gallery-item" data-fancybox="gallery" data-caption="Latihan Pramuka">
+                        <img src="https://via.placeholder.com/400x300.png?text=Pramuka" alt="Pramuka">
+                        <div class="overlay"><h4>Latihan Pramuka</h4></div>
+                    </a>
+                    <a href="https://via.placeholder.com/800x600.png?text=Olahraga" class="gallery-item" data-fancybox="gallery" data-caption="Class Meeting Futsal">
+                        <img src="https://via.placeholder.com/400x300.png?text=Olahraga" alt="Olahraga">
+                        <div class="overlay"><h4>Class Meeting Futsal</h4></div>
+                    </a>
+                    <a href="https://via.placeholder.com/800x600.png?text=Wisuda+Tahfidz" class="gallery-item" data-fancybox="gallery" data-caption="Prosesi Wisuda Tahfidz">
+                        <img src="https://via.placeholder.com/400x300.png?text=Wisuda+Tahfidz" alt="Wisuda Tahfidz">
+                        <div class="overlay"><h4>Prosesi Wisuda Tahfidz</h4></div>
+                    </a>
+                    <a href="https://via.placeholder.com/800x600.png?text=Perpustakaan" class="gallery-item" data-fancybox="gallery" data-caption="Siswa di Perpustakaan">
+                        <img src="https://via.placeholder.com/400x300.png?text=Perpustakaan" alt="Perpustakaan">
+                        <div class="overlay"><h4>Siswa di Perpustakaan</h4></div>
+                    </a>
+                    <a href="https://via.placeholder.com/800x600.png?text=Upacara" class="gallery-item" data-fancybox="gallery" data-caption="Upacara Bendera">
+                        <img src="https://via.placeholder.com/400x300.png?text=Upacara" alt="Upacara">
+                        <div class="overlay"><h4>Upacara Bendera</h4></div>
+                    </a>
+                </div>
+
+                <h2 class="section-heading" style="margin-top: 60px;">Galeri Video</h2>
+                <div class="gallery-grid">
+                    <a href="https://www.youtube.com/watch?v=VIDEO_ID" class="gallery-item video-item" data-fancybox>
+                        <img src="https://via.placeholder.com/400x300.png?text=Video+Profil" alt="Video Profil Sekolah">
+                        <div class="play-icon"><i class="fas fa-play-circle"></i></div>
+                        <div class="overlay"><h4>Video Profil Sekolah 2025</h4></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=VIDEO_ID" class="gallery-item video-item" data-fancybox>
+                        <img src="https://via.placeholder.com/400x300.png?text=Video+Manasik" alt="Video Manasik Haji">
+                        <div class="play-icon"><i class="fas fa-play-circle"></i></div>
+                        <div class="overlay"><h4>Liputan Kegiatan Manasik Haji</h4></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=VIDEO_ID" class="gallery-item video-item" data-fancybox>
+                        <img src="https://via.placeholder.com/400x300.png?text=Video+Lomba" alt="Video Lomba">
+                        <div class="play-icon"><i class="fas fa-play-circle"></i></div>
+                        <div class="overlay"><h4>Perlombaan 17 Agustus</h4></div>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="main-footer">
+        <div class="container">
+            </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SMPIT Al Hidayah Rancaseel. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.querySelector('.main-menu').classList.toggle('active');
+        });
+        
+        // Catatan: Untuk galeri popup (fancybox) dan filter, 
+        // Anda perlu menambahkan library JavaScript eksternal seperti Fancybox & Isotope.
+    </script>
+
+</body>
+</html>

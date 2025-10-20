@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita & Info - SMPIT Al Hidayah Rancaseel</title>
+    
+    <meta name="description" content="Kumpulan berita terbaru, pengumuman penting, dan agenda kegiatan dari SMPIT Al Hidayah Rancaseel.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* === RESET & VARIABEL GLOBAL === */
+        :root {
+            --primary-color: #28a745; /* Hijau Utama */
+            --secondary-color: #006400; /* Hijau Tua */
+            --light-bg: #f4f4f4;
+            --white-color: #ffffff;
+            --dark-color: #333;
+            --text-color: #555;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--white-color);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 5px;
+            background: var(--primary-color);
+            color: var(--white-color);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+        
+        /* === 1. TOP BAR & NAVIGATION (Sama) === */
+        #top-bar {
+            background: var(--secondary-color);
+            color: var(--white-color);
+            padding: 8px 0;
+            font-size: 0.8rem;
+        }
+        #top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #main-nav {
+            background: var(--white-color);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        #main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #main-nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        #main-nav ul {
+            display: flex;
+            align-items: center;
+        }
+        #main-nav ul li {
+            margin-left: 20px;
+        }
+        #main-nav ul li a {
+            font-weight: bold;
+            color: var(--text-color);
+            padding-bottom: 5px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        #main-nav ul li a:hover, #main-nav ul li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        #main-nav .btn-ppdb {
+            margin-left: 20px;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* === PAGE HEADER (Khusus Halaman Internal) === */
+        .page-header {
+            height: 30vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1600x400.png?text=Berita+Sekolah') no-repeat center center/cover;
+            color: var(--white-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            color: var(--white-color);
+        }
+
+        /* === KONTEN BERITA & SIDEBAR === */
+        .page-layout {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr; /* Kolom utama lebih besar */
+            gap: 2.5rem;
+        }
+
+        /* Style untuk setiap postingan di list */
+        .article-post {
+            background: var(--white-color);
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .article-post img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .article-content {
+            padding: 2rem;
+        }
+        .article-content .category {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white-color);
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .article-content .meta {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+        .article-content .meta span {
+            margin-right: 15px;
+        }
+        .article-content h2 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Sidebar */
+        .sidebar .widget {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        .sidebar .widget h3 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+        
+        /* Search Widget */
+        .search-widget form {
+            display: flex;
+        }
+        .search-widget input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+        }
+        .search-widget button {
+            padding: 10px 15px;
+            background: var(--primary-color);
+            color: var(--white-color);
+            border: none;
+            cursor: pointer;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* Category Widget */
+        .category-widget ul li {
+            margin-bottom: 10px;
+        }
+        .category-widget ul li a {
+            color: var(--text-color);
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        .category-widget ul li a:hover {
+            color: var(--primary-color);
+        }
+        .category-widget ul li a span {
+            background: #ddd;
+            color: var(--dark-color);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .pagination a, .pagination span {
+            padding: 10px 15px;
+            margin: 0 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            color: var(--text-color);
+            font-weight: bold;
+        }
+        .pagination a:hover {
+            background: var(--primary-color);
+            color: var(--white-color);
+            border-color: var(--primary-color);
+        }
+        .pagination span.current {
+            background: var(--primary-color);
+            color: var(--white-color);
+            border-color: var(--primary-color);
+        }
+
+
+        /* === FOOTER (Sama) === */
+        #main-footer {
+            background: var(--secondary-color);
+            color: #ccc;
+            padding: 60px 0 30px;
+        }
+        /* Style footer lainnya sama... */
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .page-layout {
+                grid-template-columns: 1fr; /* Stack di tablet */
+            }
+        }
+        
+        @media (max-width: 768px) {
+            /* Mobile Nav */
+            #main-nav .menu-toggle {
+                display: block;
+            }
+            #main-nav ul.main-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--white-color);
+            }
+            #main-nav ul.main-menu.active {
+                display: flex;
+            }
+            #main-nav ul li { margin: 0; width: 100%; }
+            #main-nav ul li a { display: block; padding: 1rem; }
+            #main-nav .btn-ppdb { width: 90%; margin: 1rem auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> (02xx) xxx xxxx</span>
+                <span style="margin-left: 15px;"><i class="fas fa-envelope"></i> info@smpitalhidayah.sch.id</span>
+            </div>
+            </div>
+    </div>
+
+    <nav id="main-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SMPIT Al Hidayah</a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <ul class="main-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="akademik.html">Akademik</a></li>
+                <li><a href="berita.html" class="active">Berita & Info</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="ppdb.html" class="btn btn-ppdb">PPDB Online</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <header class="page-header">
+            <h1>Berita & Info Sekolah</h1>
+        </header>
+
+        <section id="news-page" class="section">
+            <div class="container">
+                <div class="page-layout">
+                    
+                    <div class="main-content">
+                        
+                        <article class="article-post">
+                            <img src="https://via.placeholder.com/800x400.png?text=Lomba+Sains" alt="Lomba Sains">
+                            <div class="article-content">
+                                <span class="category">Prestasi</span>
+                                <div class="meta">
+                                    <span><i class="fas fa-user"></i> Admin Sekolah</span>
+                                    <span><i class="fas fa-calendar-alt"></i> 18 Oktober 2025</span>
+                                </div>
+                                <h2>Siswa SMPIT Al Hidayah Raih Juara 1 Lomba Sains Tingkat Kabupaten</h2>
+                                <p>Alhamdulillah, siswa kami atas nama Fulan bin Fulan berhasil meraih Juara 1 dalam ajang Lomba Sains Nasional (LSN) tingkat Kabupaten. Prestasi ini...</p>
+                                <a href="#" class="btn">Baca Selengkapnya</a>
+                            </div>
+                        </article>
+                        
+                        <article class="article-post">
+                            <img src="https://via.placeholder.com/800x400.png?text=Kegiatan+Manasik" alt="Manasik Haji">
+                            <div class="article-content">
+                                <span class="category">Berita</span>
+                                <div class="meta">
+                                    <span><i class="fas fa-user"></i> Admin Sekolah</span>
+                                    <span><i class="fas fa-calendar-alt"></i> 15 Oktober 2025</span>
+                                </div>
+                                <h2>Serunya Kegiatan Manasik Haji Siswa-Siswi Kelas 8</h2>
+                                <p>Dalam rangka menanamkan pemahaman rukun Islam yang kelima, SMPIT Al Hidayah menggelar praktik manasik haji bagi seluruh siswa kelas 8. Kegiatan ini...</p>
+                                <a href="#" class="btn">Baca Selengkapnya</a>
+                            </div>
+                        </article>
+
+                        <article class="article-post">
+                            <img src="https://via.placeholder.com/800x400.png?text=Pengumuman+PTS" alt="Pengumuman">
+                            <div class="article-content">
+                                <span class="category">Pengumuman</span>
+                                <div class="meta">
+                                    <span><i class="fas fa-user"></i> Admin Sekolah</span>
+                                    <span><i class="fas fa-calendar-alt"></i> 10 Oktober 2025</span>
+                                </div>
+                                <h2>Jadwal Pelaksanaan Penilaian Tengah Semester (PTS) Ganjil 2025/2026</h2>
+                                <p>Disampaikan kepada seluruh siswa dan orang tua/wali murid, bahwa pelaksanaan Penilaian Tengah Semester (PTS) Ganjil akan dilaksanakan pada...</p>
+                                <a href="#" class="btn">Baca Selengkapnya</a>
+                            </div>
+                        </article>
+
+                        <div class="pagination">
+                            <span class="current">1</span>
+                            <a href="#">2</a>
+                            <a href="#">3</a>
+                            <a href="#">&raquo;</a>
+                        </div>
+                    </div>
+
+                    <aside class="sidebar">
+                        
+                        <div class="widget search-widget">
+                            <h3>Cari Artikel</h3>
+                            <form action="#">
+                                <input type="text" placeholder="Ketik di sini...">
+                                <button type="submit"><i class="fas fa-search"></i></button>
+                            </form>
+                        </div>
+                        
+                        <div class="widget category-widget">
+                            <h3>Kategori</h3>
+                            <ul>
+                                <li><a href="#">Berita Sekolah <span>12</span></a></li>
+                                <li><a href="#">Pengumuman <span>5</span></a></li>
+                                <li><a href="#">Prestasi Siswa <span>8</span></a></li>
+                                <li><a href="#">Agenda <span>3</span></a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="widget">
+                            <h3>Arsip</h3>
+                            <ul>
+                                <li><a href="#">Oktober 2025</a></li>
+                                <li><a href="#">September 2025</a></li>
+                                <li><a href="#">Agustus 2025</a></li>
+                            </ul>
+                        </div>
+
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="main-footer">
+        <div class="container">
+            </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SMPIT Al Hidayah Rancaseel. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.querySelector('.main-menu').classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>

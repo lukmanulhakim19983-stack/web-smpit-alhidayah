@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMPIT Al Hidayah Rancaseel - Generasi Qur'ani, Cerdas, Berakhlak Mulia</title>
+    
+    <meta name="description" content="Website resmi SMPIT Al Hidayah Rancaseel. Mencetak generasi Qur'ani, cerdas, dan berakhlak mulia melalui kurikulum terpadu dan program unggulan tahfidz.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* === RESET & VARIABEL GLOBAL === */
+        :root {
+            --primary-color: #28a745; /* Hijau Utama */
+            --secondary-color: #006400; /* Hijau Tua */
+            --light-bg: #f4f4f4;
+            --white-color: #ffffff;
+            --dark-color: #333;
+            --text-color: #555;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--white-color);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 5px;
+            background: var(--primary-color);
+            color: var(--white-color);
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white-color);
+        }
+        .btn-outline:hover {
+            background: var(--white-color);
+            color: var(--primary-color);
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            margin-bottom: 40px;
+            color: var(--text-color);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white-color);
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        .bg-light {
+            background: var(--light-bg);
+        }
+
+        /* === 1. TOP BAR & NAVIGATION === */
+        #top-bar {
+            background: var(--secondary-color);
+            color: var(--white-color);
+            padding: 8px 0;
+            font-size: 0.8rem;
+        }
+        #top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #top-bar .social-icons a {
+            color: var(--white-color);
+            margin-left: 10px;
+        }
+
+        #main-nav {
+            background: var(--white-color);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        #main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #main-nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        #main-nav ul {
+            display: flex;
+            align-items: center;
+        }
+        #main-nav ul li {
+            margin-left: 20px;
+        }
+        #main-nav ul li a {
+            font-weight: bold;
+            color: var(--text-color);
+            padding-bottom: 5px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        #main-nav ul li a:hover, #main-nav ul li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        #main-nav .btn-ppdb {
+            margin-left: 20px;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+
+        /* Mobile Menu (Hamburger) - Hidden on Desktop */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* === 2. HERO BANNER === */
+        #hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://via.placeholder.com/1600x900.png?text=Gedung+SMPIT+Al+Hidayah') no-repeat center center/cover;
+            color: var(--white-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+        }
+        #hero h1 {
+            font-size: 3.2rem;
+            color: var(--white-color);
+            margin-bottom: 1rem;
+        }
+        #hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        #hero .btn {
+            margin: 0 10px;
+            font-size: 1.1rem;
+        }
+
+        /* === 3. NOTIFICATION BAR === */
+        #notification-bar {
+            background: #e6f7ea; /* Hijau Muda */
+            color: var(--secondary-color);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        #notification-bar a {
+            text-decoration: underline;
+            color: var(--secondary-color);
+        }
+
+        /* === 4. PROGRAM UNGGULAN === */
+        .program-card {
+            background: var(--white-color);
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        .program-card .icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .program-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        /* === 5. BERITA & PRESTASI === */
+        .news-card .card-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        .news-card .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .news-card .card-content {
+            padding: 1.5rem;
+        }
+        .news-card .category {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white-color);
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .news-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        .news-card .date {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 15px;
+        }
+        .news-card a.read-more {
+            font-weight: bold;
+        }
+
+        /* === 6. KALENDER & AGENDA === */
+        #agenda .agenda-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+        .calendar-widget {
+            background: var(--white-color);
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+        }
+        .calendar-header {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        .calendar-body {
+            /* Placeholder - Kalender aktual butuh JS */
+            text-align: center;
+            padding: 2rem;
+            background: #f9f9f9;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        .agenda-list .agenda-item {
+            display: flex;
+            background: var(--white-color);
+            box-shadow: var(--box-shadow);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .agenda-item .date-box {
+            background: var(--primary-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 1rem;
+            width: 80px;
+        }
+        .agenda-item .date-box .day {
+            font-size: 2rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .agenda-item .date-box .month {
+            font-size: 0.9rem;
+        }
+        .agenda-item .info {
+            padding: 1rem 1.5rem;
+        }
+        .agenda-item .info h4 {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+        }
+        .agenda-item .info p {
+            font-size: 0.9rem;
+        }
+        
+        /* === 7. CTA PPDB === */
+        #cta {
+            background: linear-gradient(rgba(0, 100, 0, 0.8), rgba(0, 100, 0, 0.8)), url('https://via.placeholder.com/1600x500.png?text=Siswa+Belajar') no-repeat center center/cover;
+            padding: 60px 0;
+            text-align: center;
+            color: var(--white-color);
+        }
+        #cta h2 {
+            font-size: 2.5rem;
+            color: var(--white-color);
+            margin-bottom: 1rem;
+        }
+        #cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        #cta .btn {
+            font-size: 1.1rem;
+        }
+
+        /* === 8. FOOTER === */
+        #main-footer {
+            background: var(--secondary-color);
+            color: #ccc;
+            padding: 60px 0 30px;
+        }
+        #main-footer .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 30px;
+        }
+        #main-footer .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--white-color);
+            margin-bottom: 1rem;
+        }
+        #main-footer h4 {
+            color: var(--white-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 5px;
+        }
+        #main-footer ul li {
+            margin-bottom: 10px;
+        }
+        #main-footer ul li a {
+            color: #ccc;
+            transition: color 0.3s;
+        }
+        #main-footer ul li a:hover {
+            color: var(--white-color);
+        }
+        #main-footer .footer-contact i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        #main-footer .footer-social a {
+            font-size: 1.5rem;
+            color: var(--white-color);
+            margin-right: 15px;
+        }
+        #main-footer .map-placeholder {
+            height: 150px;
+            background: #444;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-style: italic;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            #main-footer .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1, #hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 1.8rem; }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            #agenda .agenda-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Mobile Nav */
+            #main-nav .menu-toggle {
+                display: block;
+            }
+            #main-nav ul.main-menu {
+                display: none; /* Akan di-toggle dengan JS */
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--white-color);
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+            #main-nav ul.main-menu.active {
+                display: flex;
+            }
+            #main-nav ul li {
+                margin: 0;
+                width: 100%;
+                text-align: center;
+            }
+            #main-nav ul li a {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid #f4f4f4;
+            }
+            #main-nav .btn-ppdb {
+                width: 90%;
+                margin: 1rem auto;
+            }
+
+            #main-footer .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> (02xx) xxx xxxx</span>
+                <span style="margin-left: 15px;"><i class="fas fa-envelope"></i> info@smpitalhidayah.sch.id</span>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="main-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SMPIT Al Hidayah</a>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="main-menu">
+                <li><a href="index.html" class="active">Beranda</a></li>
+                <li><a href="profil.html">Profil</a></li> 
+                <li><a href="akademik.html">Akademik</a></li>
+                <li><a href="berita.html">Berita & Info</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="ppdb.html" class="btn btn-ppdb">PPDB Online</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <section id="hero">
+            <h1>SMPIT Al Hidayah Rancaseel</h1>
+            <p>Mencetak Generasi Qur'ani, Cerdas, dan Berakhlak Mulia</p>
+            <div>
+                <a href="ppdb.html" class="btn">Daftar Sekarang</a>
+                <a href="profil.html" class="btn btn-outline">Lihat Profil</a>
+            </div>
+        </section>
+
+        <section id="notification-bar">
+            <div class="container">
+                <strong>Pengumuman:</strong> Pendaftaran PPDB Gelombang 2 Telah Dibuka! <a href="ppdb.html">Klik di sini untuk info</a>
+            </div>
+        </section>
+
+        <section id="program" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Program Unggulan Kami</h2>
+                <p class="section-subtitle">Fokus kami adalah menyeimbangkan IMTAQ dan IPTEK.</p>
+                
+                <div class="grid-3">
+                    <div class="program-card">
+                        <div class="icon"><i class="fas fa-book-quran"></i></div>
+                        <h3>Program Tahfidz</h3>
+                        <p>Siswa dibimbing untuk menghafal Al-Qur'an secara intensif dengan target yang terukur.</p>
+                    </div>
+                    <div class="program-card">
+                        <div class="icon"><i class="fas fa-atom"></i></div>
+                        <h3>Kurikulum Terpadu</h3>
+                        <p>Mengintegrasikan kurikulum nasional (Merdeka) dengan nilai-nilai Islam dalam setiap pelajaran.</p>
+                    </div>
+                    <div class="program-card">
+                        <div class="icon"><i class="fas fa-trophy"></i></div>
+                        <h3>Ekstrakurikuler</h3>
+                        <p>Mengembangkan bakat dan minat siswa melalui berbagai kegiatan (Pramuka, Sains, Olahraga).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="news" class="section">
+            <div class="container">
+                <h2 class="section-title">Berita & Prestasi Terbaru</h2>
+                <p class="section-subtitle">Informasi, kegiatan, dan pencapaian terbaru dari sekolah kami.</p>
+
+                <div class="grid-3">
+                    <div class="card news-card">
+                        <div class="card-image"><img src="https://via.placeholder.com/400x250.png?text=Lomba+Sains" alt="Lomba Sains"></div>
+                        <div class="card-content">
+                            <span class="category">Prestasi</span>
+                            <h3>Siswa SMPIT Al Hidayah Raih Juara 1 Lomba Sains Tingkat Kabupaten</h3>
+                            <p class="date"><i class="fas fa-calendar-alt"></i> 18 Oktober 2025</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="card news-card">
+                        <div class="card-image"><img src="https://via.placeholder.com/400x250.png?text=Kegiatan+Manasik" alt="Kegiatan Manasik"></div>
+                        <div class="card-content">
+                            <span class="category">Berita</span>
+                            <h3>Serunya Kegiatan Manasik Haji Siswa-Siswi Kelas 8</h3>
+                            <p class="date"><i class="fas fa-calendar-alt"></i> 15 Oktober 2025</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="card news-card">
+                        <div class="card-image"><img src="https://via.placeholder.com/400x250.png?text=Pengumuman+PTS" alt="Pengumuman PTS"></div>
+                        <div class="card-content">
+                            <span class="category">Pengumuman</span>
+                            <h3>Jadwal Pelaksanaan Penilaian Tengah Semester (PTS) Ganjil 2025/2026</h3>
+                            <p class="date"><i class="fas fa-calendar-alt"></i> 10 Oktober 2025</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="berita.html" class="btn">Lihat Semua Berita</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="agenda" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Agenda Sekolah</h2>
+                <div class="agenda-grid">
+                    <div class="calendar-widget">
+                        <h3 class="calendar-header"><i class="fas fa-calendar-alt"></i> Kalender Kegiatan</h3>
+                        <div class="calendar-body">
+                            (Widget Kalender Interaktif akan tampil di sini menggunakan JavaScript)
+                        </div>
+                    </div>
+                    <div class="agenda-list">
+                        <h3>Agenda Mendatang</h3>
+                        <div class="agenda-item">
+                            <div class="date-box">
+                                <span class="day">25</span>
+                                <span class="month">OKT</span>
+                            </div>
+                            <div class="info">
+                                <h4>Peringatan Maulid Nabi Muhammad SAW</h4>
+                                <p><i class="fas fa-clock"></i> 08:00 - Selesai | <i class="fas fa-map-marker-alt"></i> Aula Sekolah</p>
+                            </div>
+                        </div>
+                        <div class="agenda-item">
+                            <div class="date-box">
+                                <span class="day">02</span>
+                                <span class="month">NOV</span>
+                            </div>
+                            <div class="info">
+                                <h4>Rapat Orang Tua Murid Kelas 9</h4>
+                                <p><i class="fas fa-clock"></i> 09:00 - 11:00 | <i class="fas fa-map-marker-alt"></i> Ruang Kelas 9</p>
+                            </div>
+                        </div>
+                        <div class="agenda-item">
+                            <div class="date-box">
+                                <span class="day">10</span>
+                                <span class="month">NOV</span>
+                            </div>
+                            <div class="info">
+                                <h4>Hari Pahlawan - Upacara Bendera</h4>
+                                <p><i class="fas fa-clock"></i> 07:00 - Selesai | <i class="fas fa-map-marker-alt"></i> Lapangan Sekolah</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section">
+             <div class="container">
+                <h2 class="section-title">Galeri Kegiatan</h2>
+                <p class="section-subtitle">Momen belajar dan berkarya siswa-siswi kami.</p>
+                <div class="grid-3">
+                    <img src="https://via.placeholder.com/400x300.png?text=Kegiatan+Lab" alt="Kegiatan Lab" style="border-radius: 8px;">
+                    <img src="https://via.placeholder.com/400x300.png?text=Pramuka" alt="Pramuka" style="border-radius: 8px;">
+                    <img src="https://via.placeholder.com/400x300.png?text=Olahraga" alt="Olahraga" style="border-radius: 8px;">
+                </div>
+                 <div style="text-align: center; margin-top: 30px;">
+                    <a href="galeri.html" class="btn">Lihat Galeri Lengkap</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta">
+            <div class="container">
+                <h2>Bergabunglah dengan Keluarga Besar Kami</h2>
+                <p>Pendaftaran Peserta Didik Baru (PPDB) telah dibuka. Siapkan putra-putri Anda untuk masa depan yang lebih baik.</p>
+                <a href="ppdb.html" class="btn btn-outline">Pelajari Alur PPDB</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo">SMPIT Al Hidayah</a>
+                    <p>Mencetak generasi Qur'ani, cerdas, dan berakhlak mulia.</p>
+                    <br>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Tautan Cepat</h4>
+                    <ul>
+                        <li><a href="profil.html">Visi & Misi</a></li>
+                        <li><a href="guru.html">Guru & Staf</a></li>
+                        <li><a href="akademik.html">Kurikulum</a></li>
+                        <li><a href="profil.html#fasilitas">Fasilitas</a></li>
+                        <li><a href="berita.html">Berita Sekolah</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Hubungi Kami</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Rancaseel No. XX, [Nama Desa/Kec], [Kabupaten], [Provinsi]</li>
+                        <li><i class="fas fa-phone"></i> (02xx) xxx xxxx</li>
+                        <li><i class="fas fa-envelope"></i> info@smpitalhidayah.sch.id</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Lokasi Kami</h4>
+                    <div class="map-placeholder">
+                        Google Maps Embed
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SMPIT Al Hidayah Rancaseel. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.querySelector('.main-menu').classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>

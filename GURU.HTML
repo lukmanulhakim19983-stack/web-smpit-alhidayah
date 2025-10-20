@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guru & Staf - SMPIT Al Hidayah Rancaseel</title>
+    
+    <meta name="description" content="Kenali tim pendidik dan staf profesional di SMPIT Al Hidayah Rancaseel yang berdedikasi.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* === RESET & VARIABEL GLOBAL === */
+        :root {
+            --primary-color: #28a745; /* Hijau Utama */
+            --secondary-color: #006400; /* Hijau Tua */
+            --light-bg: #f4f4f4;
+            --white-color: #ffffff;
+            --dark-color: #333;
+            --text-color: #555;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--light-bg); /* Beri background abu-abu muda */
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-heading {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* === 1. TOP BAR & NAVIGATION (Sama) === */
+        #top-bar {
+            background: var(--secondary-color);
+            color: var(--white-color);
+            padding: 8px 0;
+            font-size: 0.8rem;
+        }
+
+        #main-nav {
+            background: var(--white-color);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        #main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #main-nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        #main-nav ul {
+            display: flex;
+            align-items: center;
+        }
+        #main-nav ul li {
+            margin-left: 20px;
+        }
+        #main-nav ul li a {
+            font-weight: bold;
+            color: var(--text-color);
+            padding-bottom: 5px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        #main-nav ul li a:hover, #main-nav ul li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        #main-nav .btn-ppdb {
+            margin-left: 20px;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* === PAGE HEADER (Khusus Halaman Internal) === */
+        .page-header {
+            height: 30vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1600x400.png?text=Tim+Pendidik') no-repeat center center/cover;
+            color: var(--white-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            color: var(--white-color);
+        }
+        
+        /* === KONTEN GURU & STAF === */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .team-card {
+            background: var(--white-color);
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        .team-card .image-container {
+            background: var(--light-bg);
+            padding-top: 20px;
+        }
+        .team-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 0 auto;
+        }
+        .team-card .info {
+            padding: 1.5rem 1rem;
+        }
+        .team-card h3 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        .team-card .position {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .team-card .social-links {
+            margin-top: 1rem;
+        }
+        .team-card .social-links a {
+            color: #aaa;
+            margin: 0 8px;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+        .team-card .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* === FOOTER (Sama) === */
+        #main-footer {
+            background: var(--secondary-color);
+            color: #ccc;
+            padding: 60px 0 30px;
+            margin-top: 60px; /* Beri jarak dari konten */
+        }
+        /* Style footer lainnya sama... */
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            /* Mobile Nav */
+            #main-nav .menu-toggle {
+                display: block;
+            }
+            #main-nav ul.main-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--white-color);
+            }
+            #main-nav ul.main-menu.active {
+                display: flex;
+            }
+            #main-nav ul li { margin: 0; width: 100%; }
+            #main-nav ul li a { display: block; padding: 1rem; }
+            #main-nav .btn-ppdb { width: 90%; margin: 1rem auto; }
+        }
+        
+        @media (max-width: 576px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> (02xx) xxx xxxx</span>
+                <span style="margin-left: 15px;"><i class="fas fa-envelope"></i> info@smpitalhidayah.sch.id</span>
+            </div>
+        </div>
+    </div>
+
+    <nav id="main-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SMPIT Al Hidayah</a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <ul class="main-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="akademik.html">Akademik</a></li>
+                <li><a href="guru.html" class="active">Guru & Staf</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="berita.html">Berita & Info</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="ppdb.html" class="btn btn-ppdb">PPDB Online</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <header class="page-header">
+            <h1>Guru & Staf Pengajar</h1>
+        </header>
+
+        <section id="team-page" class="section">
+            <div class="container">
+                
+                <h2 class="section-heading">Tenaga Pendidik</h2>
+                <div class="team-grid">
+                    
+                    <div class="team-card">
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/150x150.png?text=Foto+Guru" alt="Foto Guru">
+                        </div>
+                        <div class="info">
+                            <h3>Fulan, S.Pd.I, M.Pd.</h3>
+                            <p class="position">Kepala Sekolah</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/150x150.png?text=Foto+Guru" alt="Foto Guru">
+                        </div>
+                        <div class="info">
+                            <h3>Fulanah, S.Ag.</h3>
+                            <p class="position">Waka Kurikulum</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/150x150.png?text=Foto+Guru" alt="Foto Guru">
+                        </div>
+                        <div class="info">
+                            <h3>Ahmad, S.Pd.</h3>
+                            <p class="position">Guru Matematika</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/150x150.png?text=Foto+Guru" alt="Foto Guru">
+                        </div>
+                        <div class="info">
+                            <h3>Siti, S.Kom.</h3>
+                            <p class="position">Guru TIK / Informatika</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/150x150.png?text=Foto+Guru" alt="Foto Guru">
+                        </div>
+                        <div class="info">
+                            <h3>Budi, S.S.</h3>
+                            <p class="position">Guru Bahasa Indonesia</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/150x150.png?text=Foto+Guru" alt="Foto Guru">
+                        </div>
+                        <div class="info">
+                            <h3>Aisyah, Lc.</h3>
+                            <p class="position">Guru PAI & Tahfidz</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/150x150.png?text=Foto+Guru" alt="Foto Guru">
+                        </div>
+                        <div class="info">
+                            <h3>Yusuf, S.Pd.</h3>
+                            <p class="position">Guru PJOK</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/150x150.png?text=Foto+Guru" alt="Foto Guru">
+                        </div>
+                        <div class="info">
+                            <h3>Zainab, S.Pd.</h3>
+                            <p class="position">Guru IPA Terpadu</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <h2 class="section-heading" style="margin-top: 60px;">Staf Tata Usaha</h2>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/150x150.png?text=Foto+Staf" alt="Foto Staf">
+                        </div>
+                        <div class="info">
+                            <h3>Abdul, A.Md.</h3>
+                            <p class="position">Kepala Tata Usaha</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="image-container">
+                            <img src="https://via.placeholder.com/150x150.png?text=Foto+Staf" alt="Foto Staf">
+                        </div>
+                        <div class="info">
+                            <h3>Fatima</h3>
+                            <p class="position">Staf Administrasi</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="main-footer">
+        <div class="container">
+            </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SMPIT Al Hidayah Rancaseel. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.querySelector('.main-menu').classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>

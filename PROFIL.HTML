@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Sekolah - SMPIT Al Hidayah Rancaseel</title>
+    
+    <meta name="description" content="Pelajari tentang sejarah, visi, misi, dan fasilitas unggulan di SMPIT Al Hidayah Rancaseel.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* === RESET & VARIABEL GLOBAL === */
+        :root {
+            --primary-color: #28a745; /* Hijau Utama */
+            --secondary-color: #006400; /* Hijau Tua */
+            --light-bg: #f4f4f4;
+            --white-color: #ffffff;
+            --dark-color: #333;
+            --text-color: #555;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--white-color);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 5px;
+            background: var(--primary-color);
+            color: var(--white-color);
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+        
+        .bg-light {
+            background: var(--light-bg);
+        }
+
+        /* === 1. TOP BAR & NAVIGATION (Sama) === */
+        #top-bar {
+            background: var(--secondary-color);
+            color: var(--white-color);
+            padding: 8px 0;
+            font-size: 0.8rem;
+        }
+        #top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #top-bar .social-icons a {
+            color: var(--white-color);
+            margin-left: 10px;
+        }
+
+        #main-nav {
+            background: var(--white-color);
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        #main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #main-nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        #main-nav ul {
+            display: flex;
+            align-items: center;
+        }
+        #main-nav ul li {
+            margin-left: 20px;
+        }
+        #main-nav ul li a {
+            font-weight: bold;
+            color: var(--text-color);
+            padding-bottom: 5px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        #main-nav ul li a:hover, #main-nav ul li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        #main-nav .btn-ppdb {
+            margin-left: 20px;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* === PAGE HEADER (Khusus Halaman Internal) === */
+        .page-header {
+            height: 30vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1600x400.png?text=Fasilitas+Sekolah') no-repeat center center/cover;
+            color: var(--white-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            color: var(--white-color);
+        }
+
+        /* === KONTEN PROFIL === */
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+        }
+        .profile-sidebar {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        .profile-sidebar ul li {
+            margin-bottom: 10px;
+        }
+        .profile-sidebar ul li a {
+            display: block;
+            padding: 10px 15px;
+            background: var(--white-color);
+            border-radius: 5px;
+            font-weight: bold;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        .profile-sidebar ul li a:hover,
+        .profile-sidebar ul li a.active {
+            background: var(--primary-color);
+            color: var(--white-color);
+        }
+        
+        .profile-main h2 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 10px;
+        }
+        .profile-main p {
+            margin-bottom: 1.5rem;
+        }
+        .profile-main ul {
+            list-style: disc;
+            margin-left: 20px;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Fasilitas */
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .facility-item {
+            background: var(--white-color);
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+        .facility-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .facility-item h4 {
+            font-size: 1.3rem;
+            padding: 1rem;
+            text-align: center;
+            color: var(--secondary-color);
+        }
+
+        /* === FOTO SEKOLAH (DITAMBAHKAN) === */
+        .school-photo {
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+        .school-photo img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* === FOOTER (Sama) === */
+        #main-footer {
+            background: var(--secondary-color);
+            color: #ccc;
+            padding: 60px 0 30px;
+        }
+        #main-footer .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 30px;
+        }
+        #main-footer .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--white-color);
+            margin-bottom: 1rem;
+        }
+        #main-footer h4 {
+            color: var(--white-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        #main-footer ul li {
+            margin-bottom: 10px;
+        }
+        #main-footer ul li a {
+            color: #ccc;
+        }
+        #main-footer .footer-contact i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        #main-footer .map-placeholder {
+            height: 150px;
+            background: #444;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE (Sama) === */
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+            .facility-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile Nav */
+            #main-nav .menu-toggle {
+                display: block;
+            }
+            #main-nav ul.main-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--white-color);
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+            #main-nav ul.main-menu.active {
+                display: flex;
+            }
+            #main-nav ul li {
+                margin: 0;
+                width: 100%;
+            }
+            #main-nav ul li a {
+                display: block;
+                padding: 1rem;
+            }
+            #main-nav .btn-ppdb {
+                width: 90%;
+                margin: 1rem auto;
+            }
+            
+            #main-footer .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> (02xx) xxx xxxx</span>
+                <span style="margin-left: 15px;"><i class="fas fa-envelope"></i> info@smpitalhidayah.sch.id</span>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="main-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SMPIT Al Hidayah
+
+        <header class="page-header">
+            <h1>Profil Sekolah</h1>
+        </header>
+
+        <section id="profile-page" class="section">
+            <div class="container">
+                <div class="profile-content">
+                    
+                    <aside class="profile-sidebar">
+                        <ul>
+                            <li><a href="#sejarah" class="active">Sejarah Singkat</a></li>
+                            <li><a href="#visi-misi">Visi & Misi</a></li>
+                            <li><a href="#fasilitas">Fasilitas Sekolah</a></li>
+                            <li><a href="#struktur">Struktur Organisasi</a></li>
+                        </ul>
+                    </aside>
+
+                    <article class="profile-main">
+                        <section id="sejarah">
+                            <h2>Sejarah Singkat</h2>
+                            <p>SMPIT Al Hidayah Rancaseel didirikan pada tahun [Tahun Berdiri] atas prakarsa [Nama Pendiri] dan tokoh masyarakat setempat yang prihatin akan kebutuhan pendidikan Islam terpadu yang berkualitas. Berawal dari sebuah bangunan sederhana, sekolah ini berkomitmen untuk memadukan kurikulum nasional dengan pendidikan agama yang intensif, khususnya program tahfidz.</p>
+                            <p>Dengan semangat "Mencetak Generasi Qur'ani, Cerdas, dan Berakhlak Mulia", SMPIT Al Hidayah terus berkembang. Hingga saat ini, kami telah meluluskan [Jumlah] angkatan yang berkiprah di berbagai jenjang pendidikan lanjutan dan di tengah masyarakat.</p>
+                        </section>
+
+                        <section id="visi-misi" style="margin-top: 40px;">
+                            <h2>Visi & Misi</h2>
+                            <h3>Visi</h3>
+                            <p>"Terwujudnya Generasi Qur'ani yang Cerdas, Mandiri, dan Berakhlak Mulia."</p>
+                            
+                            <h3>Misi</h3>
+                            <ul>
+                                <li>Menyelenggarakan pendidikan yang mengintegrasikan IPTEK dan IMTAQ.</li>
+                                <li>Melaksanakan program tahfidzul Qur'an secara intensif dan terukur.</li>
+                                <li>Mengembangkan potensi akademik dan non-akademik siswa melalui pembelajaran kreatif dan ekstrakurikuler.</li>
+                                <li>Membina karakter dan akhlakul karimah dalam lingkungan sekolah yang Islami.</li>
+                                <li>Menciptakan budaya sekolah yang religius, disiplin, dan berprestasi.</li>
+                            </ul>
+                        </section>
+
+                        <section id="fasilitas" style="margin-top: 40px;">
+                            <h2>Fasilitas Sekolah</h2>
+                            <p>Untuk mendukung proses belajar mengajar yang nyaman dan efektif, SMPIT Al Hidayah menyediakan berbagai fasilitas:</p>
+                            <div class="facility-grid">
+                                <div class="facility-item">
+                                    <img src="https://via.placeholder.com/400x250.png?text=Ruang+Kelas" alt="Ruang Kelas">
+                                    <h4>Ruang Kelas Nyaman (AC)</h4>
+                                </div>
+                                <div class="facility-item">
+                                    <img src="https://via.placeholder.com/400x250.png?text=Masjid+Sekolah" alt="Masjid Sekolah">
+                                    <h4>Masjid Representatif</h4>
+                                </div>
+                                <div class="facility-item">
+                                    <img src="https://via.placeholder.com/400x250.png?text=Laboratorium+IPA" alt="Laboratorium IPA">
+                                    <h4>Laboratorium IPA</h4>
+                                </div>
+                                <div class="facility-item">
+                                    <img src="https://via.placeholder.com/400x250.png?text=Lab+Komputer" alt="Lab Komputer">
+                                    <h4>Laboratorium Komputer</h4>
+                                </div>
+                                <div class="facility-item">
+                                    <img src="https://via.placeholder.com/400x250.png?text=Perpustakaan" alt="Perpustakaan">
+                                    <h4>Perpustakaan</h4>
+                                </div>
+                                <div class="facility-item">
+                                    <img src="https://via.placeholder.com/400x250.png?text=Lapangan+Olahraga" alt="Lapangan Olahraga">
+                                    <h4>Lapangan Olahraga</h4>
+                                </div>
+                            </div>
+                        </section>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo">SMPIT Al Hidayah</a>
+                    <p>Mencetak generasi Qur'ani, cerdas, dan berakhlak mulia.</p>
+                </div>
+                <div>
+                    <h4>Tautan Cepat</h4>
+                    <ul>
+                        <li><a href="profil.html#visi-misi">Visi & Misi</a></li>
+                        <li><a href="#guru">Guru & Staf</a></li>
+                        <li><a href="#kurikulum">Kurikulum</a></li>
+                        <li><a href="profil.html#fasilitas">Fasilitas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Hubungi Kami</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Rancaseel No. XX, [Nama Desa/Kec], [Kabupaten], [Provinsi]</li>
+                        <li><i class="fas fa-phone"></i> (02xx) xxx xxxx</li>
+                        <li><i class="fas fa-envelope"></i> info@smpitalhidayah.sch.id</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Lokasi Kami</h4>
+                    <div class="map-placeholder">Google Maps Embed</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SMPIT Al Hidayah Rancaseel. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.querySelector('.main-menu').classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>
